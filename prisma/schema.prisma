@@ -14,9 +14,10 @@ datasource db {
 
 model User {
   id           Int    @id @default(autoincrement())
-  clearkUserId String
+  clearkUserId String @unique
   email        String @unique
   name         String
+  image        String?
   posts        Post[]
   votes        Vote[]
   role         Role   @default(user)
